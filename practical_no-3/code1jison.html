@@ -1,23 +1,33 @@
 <!doctype html>
-    <html>
-        <head>
-            <title>
-               jison object code
-            </title>
-        </head>
-        <body>
-            <script>
-                let stud= {
-                    "name":"vinayak","age":18, "course": "CO", "marks": 
-                    {
-                    "SFT": 85, "CSS": 90,"ML": 88
-                    }
-                    };
-                    let output = "Name: " + stud.name + "<br>" +
-"Age: " + stud.age + "<br>" +
-"Course: " + stud.course + "<br>" +
-"SFT Marks: " + stud.marks.SFT
-document.getElementById("result").innerHTML = output;
-            </script>
-        </body>
-    </html>
+<html>
+<head>
+  <title>JSON Object Code</title>
+</head>
+<body>
+
+  <!-- 1. Added the missing container where the output will appear -->
+  <div id="result"></div>
+
+  <script>
+    let stud = { 
+      "name": "vinayak",
+      "age": 18, 
+      "course": "CO", 
+      "marks": { 
+        "SFT": 85, 
+        "CSS": 90,
+        "ML": 88 
+      } 
+    };
+
+    // 2. Added the missing semicolon at the end of this statement
+    let output = "Name: " + stud.name + "<br>" + 
+                 "Age: " + stud.age + "<br>" + 
+                 "Course: " + stud.course + "<br>" + 
+                 "SFT Marks: " + stud.marks.SFT;
+
+    document.getElementById("result").innerHTML = output;
+  </script>
+
+</body>
+</html>
