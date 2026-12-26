@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>Form Validation</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>Registration Form</h2>
+
+<form name="myForm" novalidate>
+
+<label>Name:</label>
+<input type="text" name="name" ng-model="user.name" required>
+
+<span ng-show="showError && myForm.name.$invalid" style="color:red;">
+Name is required
+</span>
+
+<br><br>
+
+<label>Email:</label>
+<input type="email" name="email" ng-model="user.email" required>
+
+<span ng-show="showError && myForm.email.$invalid" style="color:red;">
+Enter a valid Email
+</span>
+
+<br><br>
+
+<label>Age:</label>
+<input type="number" name="age" ng-model="user.age" min="18" max="60" required>
+
+<span ng-show="showError && myForm.age.$invalid" style="color:red;">
+Age must be between 18 and 60
+</span>
+
+<br><br>
+
+<label>Gender:</label>
+<select name="gender" ng-model="user.gender" required>
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+<span ng-show="showError && myForm.gender.$invalid" style="color:red;">
+Gender is required
+</span>
+
+<br><br>
+
+<button type="button" ng-click="validateForm()">Submit</button>
+
+<p style="color:green;" ng-show="success">
+Form Submitted Successfully!
+</p>
+
+<p style="color:red;" ng-show="showError && myForm.$invalid">
+Please fill all fields correctly.
+</p>
+
+</form>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope) {
+
+    $scope.user = {};
+    $scope.showError = false;
+    $scope.success = false;
+
+    $scope.validateForm = function() {
+
+        $scope.showError = true;
+
+        if ($scope.myForm.$valid) {
+            $scope.success = true;
+        }
+        else {
+            $scope.success = false;
+        }
+
+    };
+
+});
+</script>
+
+</body>
+</html>
