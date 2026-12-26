@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>Student Exam Registration</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>Student Exam Registration Form</h2>
+
+<form name="myForm" novalidate>
+
+<label>Student Name:</label>
+<input type="text" name="name" ng-model="student.name" required>
+
+<span ng-show="myForm.name.$touched && myForm.name.$invalid" style="color:red;">
+Name is required
+</span>
+
+<br><br>
+
+<label>Roll Number:</label>
+<input type="number" name="roll" ng-model="student.roll" required>
+
+<span ng-show="myForm.roll.$touched && myForm.roll.$invalid" style="color:red;">
+Roll Number is required
+</span>
+
+<br><br>
+
+<label>Email:</label>
+<input type="email" name="email" ng-model="student.email" required>
+
+<span ng-show="myForm.email.$touched && myForm.email.$invalid" style="color:red;">
+Enter a valid Email
+</span>
+
+<br><br>
+
+<label>Semester:</label>
+<select name="semester" ng-model="student.semester" required>
+<option value="">Select Semester</option>
+<option value="1">1st Semester</option>
+<option value="2">2nd Semester</option>
+<option value="3">3rd Semester</option>
+<option value="4">4th Semester</option>
+<option value="5">5th Semester</option>
+<option value="6">6th Semester</option>
+</select>
+
+<span ng-show="myForm.semester.$touched && myForm.semester.$invalid" style="color:red;">
+Semester is required
+</span>
+
+<br><br>
+
+<label>Branch:</label>
+<select name="branch" ng-model="student.branch" required>
+<option value="">Select Branch</option>
+<option value="Computer">Computer Engineering</option>
+<option value="Mechanical">Mechanical Engineering</option>
+<option value="Civil">Civil Engineering</option>
+</select>
+
+<span ng-show="myForm.branch.$touched && myForm.branch.$invalid" style="color:red;">
+Branch is required
+</span>
+
+<br><br>
+
+<button type="submit" ng-disabled="myForm.$invalid">Register</button>
+
+</form>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope) {
+    $scope.student = {};
+});
+</script>
+
+</body>
+</html>
